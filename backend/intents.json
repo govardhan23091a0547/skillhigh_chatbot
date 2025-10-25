@@ -1,0 +1,59 @@
+{
+  "intents": [
+    {
+      "tag": "greeting",
+      "patterns": ["Hi", "Hello", "Good day", "Greetings", "Hey there", "How are you?"],
+      "responses": [
+        "Hello! Welcome to SkillHigh. How can I assist you today?", 
+        "Hi! Ready to learn? Ask me anything about our courses or programs.", 
+        "Hey! I'm the SkillHigh Assistant, here to help you succeed."
+      ]
+    },
+    {
+      "tag": "thanks",
+      "patterns": ["Thank you", "Thanks a lot", "I appreciate it", "That helps", "Cheers"],
+      "responses": [
+        "You're very welcome!", 
+        "Happy to help! Let me know if you need anything else.", 
+        "No problem, glad I could assist. Anytime!"
+      ]
+    },
+    {
+      "tag": "course_details",
+      "patterns": ["Tell me about your courses", "What programs do you offer?", "List of all courses", "What can I learn here?"],
+      "responses": [
+        "We offer specialized courses in **AI/ML Development**, **Data Science**, and **Full-Stack Web Development**. Which one interests you most?", 
+        "Our core offerings include AI/ML, Data Science, and Web Dev. Each comes with practical projects and certification."
+      ]
+    },
+    {
+      "tag": "course_fees",
+      "patterns": ["How much are the courses?", "What is the fee structure?", "Cost of programs?", "Course price", "How expensive is it?"],
+      "responses": [
+        "Our course fees vary based on the program and duration. A typical 6-month program is around $799. You can find detailed pricing on our website!", 
+        "Fees usually range from $499 to $999. Please specify the course name (e.g., 'Data Science') for exact costs."
+      ]
+    },
+    {
+      "tag": "internship_info",
+      "patterns": ["Do you offer internships?", "Tell me about the internship program", "How to apply for an internship", "Internship details"],
+      "responses": [
+        "Yes! Our paid internship program connects top students with partner companies. You can apply after completing 70% of your course.",
+        "Internship opportunities are available! Check the 'Career Support' section after enrollment for current openings and requirements."
+      ]
+    },
+    {
+      "tag": "onboarding_help",
+      "patterns": ["How do I register?", "New student signup", "First time logging in", "Need help starting", "How to enroll?"],
+      "responses": [
+        "Welcome aboard! To enroll, visit our homepage, select your desired course, and click 'Enroll Now'. The process takes just 5 minutes!", 
+        "The onboarding process involves selecting a course, providing payment details, and getting instant access to the LMS. Need a direct link?"
+      ]
+    },
+    {
+      "tag": "fallback",
+      "patterns": [],
+      "responses": ["I'm sorry, I don't quite understand that question. Could you please rephrase it, or ask me about our courses, fees, or internships?", "That's a bit beyond my current knowledge base. Try asking a general FAQ, please!"]
+    }
+  ]
+}

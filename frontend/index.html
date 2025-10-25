@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SkillHigh AI Chatbot Demo</title>
+    <link rel="stylesheet" href="static/style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+
+<div class="chat-container">
+    <div class="chat-header">
+        <h3 style="margin:0;">SkillHigh Assistant 🤖</h3>
+        <small>AI-driven instant student support</small>
+    </div>
+
+    <div class="chat-box" id="chat-box">
+        <div class="message bot-message">Hello! I'm your SkillHigh Assistant. I can help you with course details, fees, and internship information.</div>
+    </div>
+
+    <div class="chat-input">
+        <input type="text" id="user-input" placeholder="Type your question..." onkeypress="if(event.key === 'Enter') sendMessage()">
+        <button id="send-button" onclick="sendMessage()">Send</button>
+    </div>
+</div>
+
+<script>
+    const chatBox = document.getElementById('chat-box');
+    const userInput = document.getElementById('user-input');
+    const sendButton = document.getElementById('send-button');
+    const API_URL = 'http://127.0.0.1:5000/api/chat'; 
+
+    function appendMessage(text, sender) {
+        const messageDiv = document.createElement('div');
+        messageDiv.className = `message ${sender}-message`;
+        messageDiv.innerHTML = text.replace(/\n/g, '<br>'); 
+        chatBox.appendChild(messageDiv);
+        chatBox.scrollTop = chatBox.scrollHeight;
+        return messageDiv;
+    }
+
+    async function sendMessage() {
+        const userText = userInput.value.trim();
+        if (userText === '') return;
+
+        appendMessage(userText, 'user');
+        userInput.value = ''; 
+        userInput.disabled = true;
+        sendButton.disabled = true;
+
+        const loadingIndicator = appendMessage('...', 'loading-indicator');
+
+        try {
+            const response = await fetch(API_URL, {
+                method: 'POST',
+                headers: {'Content-Type': 'application/json'},
+                body: JSON.stringify({ message: userText })
+            });
+
+            if (!response.ok) throw new Error(`HTTP error! Status: ${response.status}`);
+
+            const data = await response.json();
+            chatBox.removeChild(loadingIndicator); 
+            appendMessage(data.response, 'bot');
+
+        } catch (error) {
+            console.error('Error fetching chat response:', error);
+            chatBox.removeChild(loadingIndicator);
+            appendMessage("I'm sorry, I couldn't connect to the server. Please ensure the backend is running.", 'bot');
+        } finally {
+            userInput.disabled = false;
+            sendButton.disabled = false;
+            userInput.focus(); 
+        }
+    }
+</script>
+
+</body>
+</html>
